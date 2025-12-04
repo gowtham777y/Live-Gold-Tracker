@@ -1,0 +1,12 @@
+{
+  "name": "golddigger",
+  "version": "1.0.0",
+  "description": "Live Gold Price Tracker",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Gowtham",
+  "license": "ISC"
+}
