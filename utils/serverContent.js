@@ -10,5 +10,5 @@ export function serverContent(extension){
     ".svg": "image/svg+xml"
   }
 
-    return types[extension.toLowercase()] || 'text/html'
+    return types[extension.toLowerCase()] || 'text/html'
 }
