@@ -2,17 +2,24 @@ function makeSiteOnline() {
     document.getElementById('connection-status').innerText = 'Live Price 🟢'
 }
 
-async function getConnectionStatus(){
-    try{
-        const response = await fetch('/api/status');
-        if (!response.ok){
-            console.log(`HTTP Error , status ${response.status}`)
-            return;
+let isLive = false
+
+function setGoldPrice(goldPrice){
+    document.getElementById('price-display').innerText = goldPrice;
+}
+
+try {
+    setInterval(async () => {
+        const goldPrice = await fetch('/api')
+        const data = await goldPrice.json();
+        if (!isLive){
+            isLive = true
+            makeSiteOnline()
         }
-        makeSiteOnline()
-    } catch(err){
-        console.log('Error connecting to server: ',err)
-    }
+        setGoldPrice(data.price)
+    },3000)
+} catch(err){
+    console.log('Error fetching gold price: ',err)
 }
 
 document.addEventListener('DOMContentLoaded', (event) => {
