@@ -7,6 +7,9 @@ const server = http.createServer(async (req,res) => {
     const __dirname = import.meta.dirname
     if (!req.url.startsWith('/api')){
         return await serveStatic(req,res,__dirname)
+    } else if (req.url === '/api/status'){
+        res.statusCode = 200;
+        res.end()
     }
 })
 
