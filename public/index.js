@@ -3,6 +3,11 @@ function makeSiteOnline() {
 }
 
 let isLive = false
+const buyForm = document.getElementById('buy-form');
+const dialog = document.querySelector('.outputs');
+const dialogCloseButton = dialog.querySelector('button');
+const investmentSummary = document.getElementById('investment-summary');
+
 
 function setGoldPrice(goldPrice){
     document.getElementById('price-display').innerText = goldPrice;
@@ -22,6 +27,40 @@ try {
     console.log('Error fetching gold price: ',err)
 }
 
-document.addEventListener('DOMContentLoaded', (event) => {
-    getConnectionStatus();
-});
+buyForm.addEventListener('submit',async(event) => {
+    event.preventDefault();
+    console.log(document.getElementById('price-display').innerText)
+    const goldPrice = Number(document.getElementById('price-display').innerText);
+    let date = new Date()
+    const formData = new FormData(buyForm)
+    const quantity = (formData.get('investment-amount')/goldPrice).toFixed(3);
+    const postData = {
+        price: goldPrice,
+        quantity : quantity,
+        timeStamp : date.toLocaleString()
+    }
+    try {
+        const response = await fetch('/api',{
+            method: 'POST',
+            headers: {
+                "Content-type" : "application/json"
+            },
+            body: JSON.stringify(postData)
+        })
+        if (response.ok){
+            investmentSummary.innerText = `You just bought ${quantity} ounces (ozt) for £${goldPrice}. \n You will receive documentation shortly.`
+            dialog.showModal()
+        } else {
+            console.log('Error buying gold, Please try again')
+        }
+    }catch(err){
+        console.log("Error posting data to DB: ",err)
+    }
+})
+
+function closeDialog(){
+    dialog.close()
+    buyForm.reset();
+}
+
+dialogCloseButton.addEventListener('click',closeDialog);

@@ -22,11 +22,11 @@
             <p>£<span id="price-display" class="price" aria-live="assertive">----.--</span> / Oz*</p>
             <p id="connection-status" class="status" aria-live="polite">Disconnected 🔴</p>
         </section>
-        <form>
+        <form id="buy-form">
             <label for="investment-amount">Amount to invest</label>
             <div class="input-container">
                 <div class="currency">£</div>
-                <input type="number" id="investment-amount" placeholder="100.00" required>
+                <input type="number" id="investment-amount" name="investment-amount" placeholder="100.00" required>
             </div>
             <button id="invest-btn" class="invest-btn" aria-label="Invest in gold now">Invest Now!</button>
         </form>
